@@ -31,21 +31,6 @@ export default function Dashboard() {
   const isStatsInView = useInView(statsRef, { once: true })
 
   useEffect(() => {
-    const checkSession = () => {
-      const sessionToken = localStorage.getItem("userSession")
-      const sessionExpiry = localStorage.getItem("sessionExpiry")
-
-      if (!sessionToken || !sessionExpiry || Date.now() >= Number.parseInt(sessionExpiry)) {
-        // No valid session, redirect to signin
-        window.location.href = "/signin"
-        return
-      }
-    }
-
-    checkSession()
-  }, [])
-
-  useEffect(() => {
     const getRealData = () => {
       const storedVisits = localStorage.getItem("totalVisits")
       const currentVisits = storedVisits ? Number.parseInt(storedVisits) : 0
