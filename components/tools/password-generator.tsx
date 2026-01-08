@@ -86,7 +86,7 @@ export function PasswordGenerator() {
 
   return (
     <div className="space-y-6">
-      <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+      <Card className="">
         <CardHeader>
           <CardTitle className="flex items-center space-x-2 text-white">
             <Lock className="h-5 w-5" />
@@ -102,28 +102,28 @@ export function PasswordGenerator() {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="flex items-center space-x-2">
-              <Checkbox id="uppercase" checked={includeUppercase} onCheckedChange={setIncludeUppercase} />
+              <Checkbox id="uppercase" checked={includeUppercase} onCheckedChange={(checked) => setIncludeUppercase(checked === true)} />
               <label htmlFor="uppercase" className="text-sm text-white">
                 Uppercase (A-Z)
               </label>
             </div>
 
             <div className="flex items-center space-x-2">
-              <Checkbox id="lowercase" checked={includeLowercase} onCheckedChange={setIncludeLowercase} />
+              <Checkbox id="lowercase" checked={includeLowercase} onCheckedChange={(checked) => setIncludeLowercase(checked === true)} />
               <label htmlFor="lowercase" className="text-sm text-white">
                 Lowercase (a-z)
               </label>
             </div>
 
             <div className="flex items-center space-x-2">
-              <Checkbox id="numbers" checked={includeNumbers} onCheckedChange={setIncludeNumbers} />
+              <Checkbox id="numbers" checked={includeNumbers} onCheckedChange={(checked) => setIncludeNumbers(checked === true)} />
               <label htmlFor="numbers" className="text-sm text-white">
                 Numbers (0-9)
               </label>
             </div>
 
             <div className="flex items-center space-x-2">
-              <Checkbox id="symbols" checked={includeSymbols} onCheckedChange={setIncludeSymbols} />
+              <Checkbox id="symbols" checked={includeSymbols} onCheckedChange={(checked) => setIncludeSymbols(checked === true)} />
               <label htmlFor="symbols" className="text-sm text-white">
                 Symbols (!@#$...)
               </label>
@@ -141,7 +141,7 @@ export function PasswordGenerator() {
       </Card>
 
       {password && (
-        <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+        <Card className="">
           <CardHeader>
             <CardTitle className="text-white">Generated Password</CardTitle>
           </CardHeader>

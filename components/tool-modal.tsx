@@ -3,10 +3,7 @@
 import type React from "react"
 
 import { useState, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { X } from "lucide-react"
 
 // Import all tool components
 import { ImageConverter } from "@/components/tools/image-converter"
@@ -135,32 +132,17 @@ export function ToolModal({ toolId, isOpen, onClose }: ToolModalProps) {
   }
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <Dialog open={isOpen} onOpenChange={onClose}>
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto backdrop-blur-md bg-slate-900/95 border-cyan-500/30 text-white">
-            <DialogHeader className="border-b border-slate-700/30 pb-4">
-              <div className="flex items-center justify-between">
-                <DialogTitle className="text-2xl bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-                  {toolTitle}
-                </DialogTitle>
-                <Button variant="ghost" size="sm" onClick={onClose} className="text-slate-400 hover:text-white">
-                  <X className="h-4 w-4" />
-                </Button>
-              </div>
-            </DialogHeader>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.3 }}
-              className="py-6"
-            >
-              <ToolComponent />
-            </motion.div>
-          </DialogContent>
-        </Dialog>
-      )}
-    </AnimatePresence>
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+        <DialogHeader className="border-b pb-4">
+          <DialogTitle className="text-2xl">
+            {toolTitle}
+          </DialogTitle>
+        </DialogHeader>
+        <div className="py-6">
+          <ToolComponent />
+        </div>
+      </DialogContent>
+    </Dialog>
   )
 }

@@ -97,8 +97,9 @@ export function UnitConverter() {
       convertedValue = convertTemperature(value, fromUnit, toUnit)
     } else {
       const categoryData = conversions[category as keyof typeof conversions]
-      const fromFactor = categoryData.units[fromUnit as keyof typeof categoryData.units].factor
-      const toFactor = categoryData.units[toUnit as keyof typeof categoryData.units].factor
+      const units = categoryData.units as Record<string, { name: string; factor: number }>
+      const fromFactor = units[fromUnit]?.factor ?? 1
+      const toFactor = units[toUnit]?.factor ?? 1
 
       // Convert to base unit, then to target unit
       const baseValue = value * fromFactor
@@ -127,7 +128,7 @@ export function UnitConverter() {
 
   return (
     <div className="space-y-6">
-      <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+      <Card className="">
         <CardHeader>
           <CardTitle className="flex items-center space-x-2 text-white">
             <Calculator className="h-5 w-5" />
@@ -223,7 +224,7 @@ export function UnitConverter() {
       </Card>
 
       {result && (
-        <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+        <Card className="">
           <CardHeader>
             <CardTitle className="text-white">Result</CardTitle>
           </CardHeader>
@@ -231,7 +232,7 @@ export function UnitConverter() {
             <div className="text-center p-6 rounded-lg bg-gradient-to-br from-green-500/20 to-emerald-500/20 border border-green-500/30">
               <div className="text-3xl font-bold text-white mb-2">{result}</div>
               <div className="text-slate-400">
-                {currentCategory.units[toUnit as keyof typeof currentCategory.units]?.name}
+                {(currentCategory.units as Record<string, { name: string; factor: number }>)[toUnit]?.name}
               </div>
             </div>
           </CardContent>

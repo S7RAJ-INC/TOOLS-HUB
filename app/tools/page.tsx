@@ -1,11 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import { motion } from "framer-motion"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
+import { useLanguage } from "@/components/language-provider"
 import {
   ImageIcon,
   Video,
@@ -21,8 +21,6 @@ import {
   Heart,
   Timer,
   Search,
-  ArrowLeft,
-  Sparkles,
   Camera,
   Keyboard,
   LinkIcon,
@@ -34,14 +32,15 @@ import {
   Layers,
   Zap,
   Crop,
+  Sparkles,
 } from "lucide-react"
-import Link from "next/link"
 import { ToolModal } from "@/components/tool-modal"
 
 export default function ToolsPage() {
   const [searchTerm, setSearchTerm] = useState("")
   const [selectedTool, setSelectedTool] = useState<string | null>(null)
   const [selectedCategory, setSelectedCategory] = useState<string>("All")
+  const { t } = useLanguage()
 
   const tools = [
     {
@@ -50,8 +49,7 @@ export default function ToolsPage() {
       description: "Convert PNG ↔ JPG ↔ WEBP",
       icon: ImageIcon,
       category: "Image",
-      gradient: "from-blue-400 to-cyan-500",
-      glow: "shadow-blue-500/25",
+      status: "active" as const,
     },
     {
       id: "image-compressor",
@@ -59,8 +57,7 @@ export default function ToolsPage() {
       description: "Reduce image file size",
       icon: ImageIcon,
       category: "Image",
-      gradient: "from-green-400 to-emerald-500",
-      glow: "shadow-green-500/25",
+      status: "active" as const,
     },
     {
       id: "image-cropper",
@@ -68,8 +65,7 @@ export default function ToolsPage() {
       description: "Crop images dynamically",
       icon: ImageIcon,
       category: "Image",
-      gradient: "from-purple-400 to-pink-500",
-      glow: "shadow-purple-500/25",
+      status: "active" as const,
     },
     {
       id: "image-resizer",
@@ -77,8 +73,7 @@ export default function ToolsPage() {
       description: "Resize images to specific dimensions",
       icon: Crop,
       category: "Image",
-      gradient: "from-orange-400 to-red-500",
-      glow: "shadow-orange-500/25",
+      status: "active" as const,
     },
     {
       id: "background-remover",
@@ -86,8 +81,7 @@ export default function ToolsPage() {
       description: "Remove backgrounds from images",
       icon: Eraser,
       category: "Image",
-      gradient: "from-violet-400 to-purple-500",
-      glow: "shadow-violet-500/25",
+      status: "active" as const,
     },
     {
       id: "video-converter",
@@ -95,8 +89,7 @@ export default function ToolsPage() {
       description: "Convert video formats",
       icon: Video,
       category: "Video",
-      gradient: "from-red-400 to-orange-500",
-      glow: "shadow-red-500/25",
+      status: "coming-soon" as const,
     },
     {
       id: "audio-converter",
@@ -104,8 +97,7 @@ export default function ToolsPage() {
       description: "Convert WAV ↔ MP3",
       icon: Music,
       category: "Audio",
-      gradient: "from-indigo-400 to-purple-500",
-      glow: "shadow-indigo-500/25",
+      status: "active" as const,
     },
     {
       id: "audio-trimmer",
@@ -113,8 +105,7 @@ export default function ToolsPage() {
       description: "Trim audio files",
       icon: Music,
       category: "Audio",
-      gradient: "from-pink-400 to-rose-500",
-      glow: "shadow-pink-500/25",
+      status: "active" as const,
     },
     {
       id: "text-to-speech",
@@ -122,8 +113,7 @@ export default function ToolsPage() {
       description: "Convert text to speech",
       icon: Volume2,
       category: "Audio",
-      gradient: "from-orange-400 to-red-500",
-      glow: "shadow-orange-500/25",
+      status: "active" as const,
     },
     {
       id: "speech-to-text",
@@ -131,8 +121,7 @@ export default function ToolsPage() {
       description: "Convert speech to text",
       icon: Mic,
       category: "Audio",
-      gradient: "from-green-400 to-teal-500",
-      glow: "shadow-green-500/25",
+      status: "active" as const,
     },
     {
       id: "pdf-merger",
@@ -140,8 +129,7 @@ export default function ToolsPage() {
       description: "Merge multiple PDF files",
       icon: FileImage,
       category: "PDF",
-      gradient: "from-red-400 to-pink-500",
-      glow: "shadow-red-500/25",
+      status: "active" as const,
     },
     {
       id: "age-calculator",
@@ -149,8 +137,7 @@ export default function ToolsPage() {
       description: "Calculate exact age",
       icon: Calculator,
       category: "Calculator",
-      gradient: "from-yellow-400 to-orange-500",
-      glow: "shadow-yellow-500/25",
+      status: "active" as const,
     },
     {
       id: "emi-calculator",
@@ -158,8 +145,7 @@ export default function ToolsPage() {
       description: "Loan EMI calculator",
       icon: Calculator,
       category: "Calculator",
-      gradient: "from-teal-400 to-cyan-500",
-      glow: "shadow-teal-500/25",
+      status: "active" as const,
     },
     {
       id: "sip-calculator",
@@ -167,8 +153,7 @@ export default function ToolsPage() {
       description: "Investment calculator",
       icon: Calculator,
       category: "Calculator",
-      gradient: "from-emerald-400 to-green-500",
-      glow: "shadow-emerald-500/25",
+      status: "active" as const,
     },
     {
       id: "unit-converter",
@@ -176,8 +161,7 @@ export default function ToolsPage() {
       description: "Convert units",
       icon: Ruler,
       category: "Calculator",
-      gradient: "from-purple-400 to-indigo-500",
-      glow: "shadow-purple-500/25",
+      status: "active" as const,
     },
     {
       id: "bmi-calculator",
@@ -185,8 +169,7 @@ export default function ToolsPage() {
       description: "Calculate BMI & category",
       icon: Heart,
       category: "Health",
-      gradient: "from-pink-400 to-red-500",
-      glow: "shadow-pink-500/25",
+      status: "active" as const,
     },
     {
       id: "percentage-calculator",
@@ -194,8 +177,7 @@ export default function ToolsPage() {
       description: "Calculate percentages easily",
       icon: Percent,
       category: "Calculator",
-      gradient: "from-cyan-400 to-blue-500",
-      glow: "shadow-cyan-500/25",
+      status: "active" as const,
     },
     {
       id: "tip-calculator",
@@ -203,8 +185,7 @@ export default function ToolsPage() {
       description: "Calculate tips and split bills",
       icon: DollarSign,
       category: "Calculator",
-      gradient: "from-lime-400 to-green-500",
-      glow: "shadow-lime-500/25",
+      status: "active" as const,
     },
     {
       id: "word-counter",
@@ -212,8 +193,7 @@ export default function ToolsPage() {
       description: "Count words & characters",
       icon: FileText,
       category: "Text",
-      gradient: "from-blue-400 to-indigo-500",
-      glow: "shadow-blue-500/25",
+      status: "active" as const,
     },
     {
       id: "base64-encoder",
@@ -221,8 +201,7 @@ export default function ToolsPage() {
       description: "Encode/decode Base64",
       icon: Code,
       category: "Text",
-      gradient: "from-violet-400 to-purple-500",
-      glow: "shadow-violet-500/25",
+      status: "active" as const,
     },
     {
       id: "markdown-previewer",
@@ -230,8 +209,7 @@ export default function ToolsPage() {
       description: "Preview markdown in real-time",
       icon: FileText,
       category: "Text",
-      gradient: "from-slate-400 to-gray-500",
-      glow: "shadow-slate-500/25",
+      status: "active" as const,
     },
     {
       id: "qr-generator",
@@ -239,8 +217,7 @@ export default function ToolsPage() {
       description: "Generate QR codes",
       icon: QrCode,
       category: "Utility",
-      gradient: "from-slate-400 to-gray-500",
-      glow: "shadow-slate-500/25",
+      status: "active" as const,
     },
     {
       id: "barcode-generator",
@@ -248,8 +225,7 @@ export default function ToolsPage() {
       description: "Generate various barcode formats",
       icon: Layers,
       category: "Utility",
-      gradient: "from-indigo-400 to-purple-500",
-      glow: "shadow-indigo-500/25",
+      status: "active" as const,
     },
     {
       id: "timer-stopwatch",
@@ -257,8 +233,7 @@ export default function ToolsPage() {
       description: "Timer & stopwatch",
       icon: Timer,
       category: "Utility",
-      gradient: "from-amber-400 to-yellow-500",
-      glow: "shadow-amber-500/25",
+      status: "active" as const,
     },
     {
       id: "website-screenshot",
@@ -266,26 +241,23 @@ export default function ToolsPage() {
       description: "Capture full-page screenshots of any website URL",
       icon: Camera,
       category: "Utility",
-      gradient: "from-sky-400 to-blue-500",
-      glow: "shadow-sky-500/25",
+      status: "active" as const,
     },
     {
       id: "typing-speed-test",
       title: "Typing Speed Test",
-      description: "Test and display your typing speed (WPM) with accuracy tracking",
+      description: "Test and display your typing speed (WPM)",
       icon: Keyboard,
       category: "Utility",
-      gradient: "from-lime-400 to-green-500",
-      glow: "shadow-lime-500/25",
+      status: "active" as const,
     },
     {
       id: "url-shortener",
-      title: "URL Shortener with Analytics",
-      description: "Create short links with click tracking and basic analytics",
+      title: "URL Shortener",
+      description: "Create short links with click tracking",
       icon: LinkIcon,
       category: "Utility",
-      gradient: "from-rose-400 to-pink-500",
-      glow: "shadow-rose-500/25",
+      status: "active" as const,
     },
     {
       id: "password-generator",
@@ -293,8 +265,7 @@ export default function ToolsPage() {
       description: "Strong password generator",
       icon: Lock,
       category: "Security",
-      gradient: "from-red-400 to-pink-500",
-      glow: "shadow-red-500/25",
+      status: "active" as const,
     },
     {
       id: "text-hash-generator",
@@ -302,8 +273,7 @@ export default function ToolsPage() {
       description: "Generate MD5, SHA1, SHA256 hashes",
       icon: Hash,
       category: "Security",
-      gradient: "from-violet-400 to-purple-500",
-      glow: "shadow-violet-500/25",
+      status: "active" as const,
     },
     {
       id: "uuid-generator",
@@ -311,8 +281,23 @@ export default function ToolsPage() {
       description: "Generate unique identifiers",
       icon: Zap,
       category: "Security",
-      gradient: "from-yellow-400 to-orange-500",
-      glow: "shadow-yellow-500/25",
+      status: "active" as const,
+    },
+    {
+      id: "json-formatter",
+      title: "JSON Formatter",
+      description: "Format and validate JSON",
+      icon: Code,
+      category: "Text",
+      status: "active" as const,
+    },
+    {
+      id: "color-picker",
+      title: "Color Picker",
+      description: "Pick and convert colors",
+      icon: Sparkles,
+      category: "Utility",
+      status: "active" as const,
     },
   ]
 
@@ -330,166 +315,96 @@ export default function ToolsPage() {
   const categories = ["All", ...new Set(tools.map((tool) => tool.category))]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative overflow-hidden">
-      {/* Animated RGB Background */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse animation-delay-2000"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse animation-delay-4000"></div>
-      </div>
-
-      {/* Navigation */}
-      <nav className="relative z-10 backdrop-blur-md bg-slate-900/30 border-b border-cyan-500/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-4">
-              <Link href="/">
-                <Button variant="ghost" size="sm" className="text-cyan-400 hover:text-cyan-300">
-                  <ArrowLeft className="h-4 w-4 mr-2" />
-                  Back to Dashboard
-                </Button>
-              </Link>
-              <div className="flex items-center space-x-2">
-                <Sparkles className="h-6 w-6 text-cyan-400" />
-                <span className="text-lg font-semibold text-white">Tools Hub</span>
-              </div>
-            </div>
-            <Badge variant="outline" className="border-cyan-500/50 text-cyan-400">
-              {tools.length} Tools
-            </Badge>
-          </div>
-        </div>
-      </nav>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
-              Professional Tools
-            </span>
+        <div className="text-center mb-8">
+          <h1 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
+            {t.tools.title}
           </h1>
-          <p className="text-xl text-slate-300 max-w-2xl mx-auto">
-            Discover our collection of 50+ powerful tools designed to boost your productivity
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            {t.tools.description}
           </p>
-        </motion.div>
+        </div>
 
         {/* Search */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="mb-8"
-        >
+        <div className="mb-6">
           <div className="relative max-w-md mx-auto">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 h-4 w-4" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
             <Input
-              placeholder="Search tools..."
+              placeholder={t.tools.searchPlaceholder}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 backdrop-blur-md bg-slate-900/30 border-slate-700/50 text-white placeholder-slate-400 focus:border-cyan-400/50"
+              className="pl-10"
             />
           </div>
-        </motion.div>
+        </div>
 
-        {/* Category Badges */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex flex-wrap justify-center gap-2 mb-12"
-        >
+        {/* Category Filters */}
+        <div className="flex flex-wrap justify-center gap-2 mb-8">
           {categories.map((category) => (
             <Badge
               key={category}
-              variant="outline"
-              className={`cursor-pointer transition-all duration-300 ${
-                selectedCategory === category
-                  ? "border-cyan-400 bg-cyan-400/20 text-cyan-300 shadow-lg shadow-cyan-500/20"
-                  : "border-cyan-500/30 text-cyan-400 hover:border-cyan-400/50 hover:bg-cyan-500/10"
-              }`}
+              variant={selectedCategory === category ? "default" : "outline"}
+              className="cursor-pointer"
               onClick={() => setSelectedCategory(category)}
             >
               {category}
             </Badge>
           ))}
-        </motion.div>
+        </div>
 
         {/* Tools Grid */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8"
-        >
-          {filteredTools.map((tool, index) => (
-            <motion.div
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredTools.map((tool) => (
+            <Card
               key={tool.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 * index }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              className="cursor-pointer hover:shadow-md transition-shadow"
+              onClick={() => tool.status === "active" && setSelectedTool(tool.id)}
             >
-              <Card
-                className={`backdrop-blur-xl bg-slate-900/40 border-slate-700/50 hover:border-cyan-400/50 transition-all duration-500 cursor-pointer group ${tool.glow} hover:shadow-2xl hover:shadow-cyan-500/20 min-h-[200px]`}
-                onClick={() => setSelectedTool(tool.id)}
-              >
-                <CardHeader className="pb-4">
-                  <div
-                    className={`w-16 h-16 rounded-xl bg-gradient-to-r ${tool.gradient} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg`}
-                  >
-                    <tool.icon className="h-8 w-8 text-white drop-shadow-lg" />
+              <CardHeader>
+                <div className="flex items-start justify-between">
+                  <div className="p-2 rounded-md bg-primary/10">
+                    <tool.icon className="h-6 w-6 text-primary" />
                   </div>
-                  <div className="flex items-center justify-between mb-3">
-                    <CardTitle className="text-white group-hover:text-cyan-400 transition-colors duration-300 text-lg font-bold">
-                      {tool.title}
-                    </CardTitle>
-                    <Badge variant="secondary" className="text-xs bg-slate-800/50 text-slate-300 border-slate-600/50">
-                      {tool.category}
-                    </Badge>
+                  <div className="flex gap-2">
+                    <Badge variant="secondary">{tool.category}</Badge>
+                    {tool.status === "coming-soon" && (
+                      <Badge variant="outline">Soon</Badge>
+                    )}
                   </div>
-                  <CardDescription className="text-slate-400 group-hover:text-slate-300 transition-colors duration-300 text-sm leading-relaxed">
-                    {tool.description}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="pt-0">
-                  <Button
-                    className={`w-full bg-gradient-to-r ${tool.gradient} hover:opacity-90 text-white border-0 shadow-lg hover:shadow-xl transition-all duration-300 font-semibold py-3 text-sm`}
-                  >
-                    Launch Tool
-                  </Button>
-                </CardContent>
-              </Card>
-            </motion.div>
+                </div>
+                <CardTitle className="text-lg mt-4">{tool.title}</CardTitle>
+                <CardDescription>{tool.description}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button
+                  className="w-full"
+                  disabled={tool.status === "coming-soon"}
+                >
+                  {tool.status === "coming-soon" ? "Coming Soon" : t.tools.launchTool}
+                </Button>
+              </CardContent>
+            </Card>
           ))}
-        </motion.div>
+        </div>
 
         {filteredTools.length === 0 && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-12">
-            <p className="text-slate-400 text-lg">
-              {searchTerm || selectedCategory !== "All"
-                ? `No tools found matching your ${searchTerm ? "search" : "category filter"}.`
-                : "No tools found matching your search."}
+          <div className="text-center py-12">
+            <p className="text-muted-foreground">
+              No tools found matching your search.
             </p>
-            {(searchTerm || selectedCategory !== "All") && (
-              <Button
-                variant="outline"
-                className="mt-4 border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 bg-transparent"
-                onClick={() => {
-                  setSearchTerm("")
-                  setSelectedCategory("All")
-                }}
-              >
-                Clear Filters
-              </Button>
-            )}
-          </motion.div>
+            <Button
+              variant="outline"
+              className="mt-4"
+              onClick={() => {
+                setSearchTerm("")
+                setSelectedCategory("All")
+              }}
+            >
+              {t.tools.clearFilters}
+            </Button>
+          </div>
         )}
       </div>
 

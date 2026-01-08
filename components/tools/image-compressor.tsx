@@ -104,7 +104,7 @@ export function ImageCompressor() {
 
   return (
     <div className="space-y-6">
-      <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+      <Card className="">
         <CardHeader>
           <CardTitle className="flex items-center space-x-2 text-white">
             <Compress className="h-5 w-5" />
@@ -143,7 +143,7 @@ export function ImageCompressor() {
       </Card>
 
       {selectedFile && (
-        <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+        <Card className="">
           <CardContent className="pt-6">
             <div className="flex justify-center">
               <Button
@@ -166,7 +166,7 @@ export function ImageCompressor() {
       )}
 
       {compressedImage && (
-        <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+        <Card className="">
           <CardHeader>
             <CardTitle className="text-white">Compressed Image</CardTitle>
           </CardHeader>

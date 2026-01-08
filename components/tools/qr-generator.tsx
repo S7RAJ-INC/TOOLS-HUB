@@ -418,7 +418,7 @@ export function QRGenerator() {
 
   return (
     <div className="space-y-6">
-      <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+      <Card className="">
         <CardHeader>
           <CardTitle className="flex items-center space-x-2 text-white">
             <QrCode className="h-5 w-5" />
@@ -464,7 +464,7 @@ export function QRGenerator() {
       </Card>
 
       {qrCode && (
-        <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+        <Card className="">
           <CardHeader>
             <CardTitle className="text-white">Generated QR Code</CardTitle>
             <CardDescription className="text-slate-400">

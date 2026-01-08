@@ -40,7 +40,7 @@ export function WordCounter() {
 
   return (
     <div className="space-y-6">
-      <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+      <Card className="">
         <CardHeader>
           <CardTitle className="flex items-center space-x-2 text-white">
             <FileText className="h-5 w-5" />
@@ -61,7 +61,7 @@ export function WordCounter() {
       </Card>
 
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-        <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+        <Card className="">
           <CardContent className="p-4 text-center">
             <div className="flex items-center justify-center mb-2">
               <Hash className="h-5 w-5 text-blue-400" />
@@ -71,7 +71,7 @@ export function WordCounter() {
           </CardContent>
         </Card>
 
-        <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+        <Card className="">
           <CardContent className="p-4 text-center">
             <div className="flex items-center justify-center mb-2">
               <FileText className="h-5 w-5 text-green-400" />
@@ -81,7 +81,7 @@ export function WordCounter() {
           </CardContent>
         </Card>
 
-        <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+        <Card className="">
           <CardContent className="p-4 text-center">
             <div className="flex items-center justify-center mb-2">
               <Eye className="h-5 w-5 text-purple-400" />
@@ -91,7 +91,7 @@ export function WordCounter() {
           </CardContent>
         </Card>
 
-        <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+        <Card className="">
           <CardContent className="p-4 text-center">
             <div className="flex items-center justify-center mb-2">
               <Hash className="h-5 w-5 text-yellow-400" />
@@ -101,7 +101,7 @@ export function WordCounter() {
           </CardContent>
         </Card>
 
-        <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+        <Card className="">
           <CardContent className="p-4 text-center">
             <div className="flex items-center justify-center mb-2">
               <FileText className="h-5 w-5 text-cyan-400" />
@@ -111,7 +111,7 @@ export function WordCounter() {
           </CardContent>
         </Card>
 
-        <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+        <Card className="">
           <CardContent className="p-4 text-center">
             <div className="flex items-center justify-center mb-2">
               <Clock className="h-5 w-5 text-orange-400" />

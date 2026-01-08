@@ -72,7 +72,7 @@ export function ImageCropper() {
 
   return (
     <div className="space-y-6">
-      <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+      <Card className="">
         <CardHeader>
           <CardTitle className="flex items-center space-x-2 text-white">
             <Crop className="h-5 w-5" />
@@ -96,7 +96,7 @@ export function ImageCropper() {
       </Card>
 
       {imageUrl && (
-        <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+        <Card className="">
           <CardHeader>
             <CardTitle className="text-white">Original Image</CardTitle>
           </CardHeader>
@@ -119,7 +119,7 @@ export function ImageCropper() {
       )}
 
       {croppedImage && (
-        <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+        <Card className="">
           <CardHeader>
             <CardTitle className="text-white">Cropped Image</CardTitle>
           </CardHeader>

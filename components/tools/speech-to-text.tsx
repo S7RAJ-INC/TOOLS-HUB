@@ -104,7 +104,7 @@ export function SpeechToText() {
 
   return (
     <div className="space-y-6">
-      <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+      <Card className="">
         <CardHeader>
           <CardTitle className="flex items-center space-x-2 text-white">
             <Mic className="h-5 w-5" />
@@ -138,7 +138,7 @@ export function SpeechToText() {
       </Card>
 
       {transcript && (
-        <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+        <Card className="">
           <CardHeader>
             <CardTitle className="flex items-center justify-between text-white">
               <span>Transcript</span>

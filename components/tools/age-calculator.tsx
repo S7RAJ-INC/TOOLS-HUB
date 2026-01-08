@@ -77,7 +77,7 @@ export function AgeCalculator() {
 
   return (
     <div className="space-y-6">
-      <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+      <Card className="">
         <CardHeader>
           <CardTitle className="flex items-center space-x-2 text-white">
             <Calendar className="h-5 w-5" />
@@ -106,7 +106,7 @@ export function AgeCalculator() {
       </Card>
 
       {result && (
-        <Card className="backdrop-blur-md bg-slate-800/50 border-slate-700/50">
+        <Card className="">
           <CardHeader>
             <CardTitle className="text-white">Your Age</CardTitle>
           </CardHeader>

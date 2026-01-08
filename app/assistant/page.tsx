@@ -2,13 +2,12 @@
 
 import type React from "react"
 import { useState, useRef, useEffect } from "react"
-import { motion } from "framer-motion"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import Link from "next/link"
 import { ArrowLeft, Bot, User, Send, Loader2, Trash2, Download } from "lucide-react"
-import { useToast } from "@/components/ui/use-toast" // Import useToast
+import { useToast } from "@/components/ui/use-toast"
 
 interface Message {
   id: string
@@ -30,19 +29,26 @@ const cleanResponse = (text: string): string => {
 }
 
 export default function AssistantPage() {
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: "1",
-      role: "assistant",
-      content:
-        "Hello! I'm your AI assistant powered by Gemini. I'm here to help you with questions, provide information, and assist with various tasks. How can I help you today?",
-      timestamp: new Date(),
-    },
-  ])
+  const [messages, setMessages] = useState<Message[]>([])
   const [inputMessage, setInputMessage] = useState("")
   const [isLoading, setIsLoading] = useState(false)
+  const [mounted, setMounted] = useState(false)
   const scrollAreaRef = useRef<HTMLDivElement>(null)
-  const { toast } = useToast() // Declare useToast
+  const { toast } = useToast()
+
+  // Initialize on client side only to avoid hydration mismatch
+  useEffect(() => {
+    setMessages([
+      {
+        id: "1",
+        role: "assistant",
+        content:
+          "Hello! I'm your AI assistant powered by Gemini. I'm here to help you with questions, provide information, and assist with various tasks. How can I help you today?",
+        timestamp: new Date(),
+      },
+    ])
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -163,22 +169,22 @@ export default function AssistantPage() {
   }
 
   return (
-    <div className="min-h-screen relative">
-      <nav className="glass-nav border-b border-cyan-500/20 mb-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen">
+      <div className="border-b bg-background mb-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-4">
               <Link href="/">
-                <Button variant="ghost" size="sm" className="text-cyan-400 hover:text-cyan-300 hover:bg-cyan-400/10">
+                <Button variant="ghost" size="sm">
                   <ArrowLeft className="h-4 w-4 mr-2" />
                   Back to Dashboard
                 </Button>
               </Link>
               <div className="flex items-center space-x-2">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center glow-cyan">
-                  <Bot className="h-4 w-4 text-white" />
+                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                  <Bot className="h-4 w-4 text-primary" />
                 </div>
-                <span className="text-lg font-semibold text-white font-sans">AI Assistant</span>
+                <span className="text-lg font-semibold">AI Assistant</span>
               </div>
             </div>
             <div className="flex items-center space-x-2">
@@ -186,7 +192,6 @@ export default function AssistantPage() {
                 variant="outline"
                 size="sm"
                 onClick={exportChat}
-                className="border-green-500/50 text-green-400 hover:bg-green-500/10 bg-transparent"
               >
                 <Download className="h-4 w-4 mr-2" />
                 Export
@@ -195,7 +200,6 @@ export default function AssistantPage() {
                 variant="outline"
                 size="sm"
                 onClick={clearChat}
-                className="border-red-500/50 text-red-400 hover:bg-red-500/10 bg-transparent"
               >
                 <Trash2 className="h-4 w-4 mr-2" />
                 Clear
@@ -203,18 +207,18 @@ export default function AssistantPage() {
             </div>
           </div>
         </div>
-      </nav>
+      </div>
 
-      <div className="px-4 sm:px-6 lg:px-8 pb-8">
-        <Card className="glass-card flex flex-col glow-cyan w-full">
-          <CardHeader className="border-b border-slate-700/30">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+        <Card className="flex flex-col">
+          <CardHeader className="border-b">
             <CardTitle className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center glow-cyan">
-                <Bot className="h-5 w-5 text-white" />
+              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                <Bot className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <span className="text-white font-sans font-bold">Gemini AI Assistant</span>
-                <p className="text-sm text-slate-400 font-normal">Powered by Google Gemini</p>
+                <span className="font-bold">Gemini AI Assistant</span>
+                <p className="text-sm text-muted-foreground font-normal">Powered by Google Gemini</p>
               </div>
             </CardTitle>
           </CardHeader>
@@ -222,11 +226,8 @@ export default function AssistantPage() {
           <CardContent className="p-6">
             <div className="space-y-6">
               {messages.map((message) => (
-                <motion.div
+                <div
                   key={message.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3 }}
                   className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
                 >
                   <div
@@ -235,70 +236,66 @@ export default function AssistantPage() {
                     <div
                       className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
                         message.role === "user"
-                          ? "bg-gradient-to-r from-purple-400 to-pink-500 ml-3 glow-purple"
-                          : "bg-gradient-to-r from-cyan-400 to-blue-500 mr-3 glow-cyan"
+                          ? "bg-primary ml-3"
+                          : "bg-primary/10 mr-3"
                       }`}
                     >
                       {message.role === "user" ? (
-                        <User className="h-4 w-4 text-white" />
+                        <User className="h-4 w-4 text-primary-foreground" />
                       ) : (
-                        <Bot className="h-4 w-4 text-white" />
+                        <Bot className="h-4 w-4 text-primary" />
                       )}
                     </div>
                     <div
-                      className={`backdrop-blur-md rounded-2xl px-6 py-4 ${
+                      className={`rounded-lg px-4 py-3 ${
                         message.role === "user"
-                          ? "bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30"
-                          : "bg-slate-800/50 border border-slate-700/50"
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-muted"
                       }`}
                     >
-                      <p className="text-white whitespace-pre-wrap text-base leading-relaxed">{message.content}</p>
-                      <p className="text-xs text-slate-400 mt-3">{message.timestamp.toLocaleTimeString()}</p>
+                      <p className="whitespace-pre-wrap text-base leading-relaxed">{message.content}</p>
+                      <p className="text-xs opacity-70 mt-2">{message.timestamp.toLocaleTimeString()}</p>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               ))}
               {isLoading && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex justify-start"
-                >
+                <div className="flex justify-start">
                   <div className="flex items-start space-x-3">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center glow-cyan">
-                      <Bot className="h-4 w-4 text-white" />
+                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                      <Bot className="h-4 w-4 text-primary" />
                     </div>
-                    <div className="backdrop-blur-md bg-slate-800/50 border border-slate-700/50 rounded-2xl px-6 py-4">
+                    <div className="bg-muted rounded-lg px-4 py-3">
                       <div className="flex items-center space-x-2">
-                        <Loader2 className="h-4 w-4 text-cyan-400 animate-spin" />
-                        <span className="text-slate-400">Thinking...</span>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span className="text-muted-foreground">Thinking...</span>
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               )}
             </div>
           </CardContent>
 
-          <div className="border-t border-slate-700/30 p-6">
+          <div className="border-t p-6">
             <div className="flex space-x-4">
               <Input
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Type your message here..."
-                className="flex-1 glass-card text-white placeholder-slate-400 focus:border-cyan-400/50 focus:ring-cyan-400/20 h-12 text-base"
+                className="flex-1 h-12"
                 disabled={isLoading}
               />
               <Button
                 onClick={sendMessage}
                 disabled={!inputMessage.trim() || isLoading}
-                className="gradient-button shadow-lg hover:shadow-xl transition-all duration-300 h-12 px-6"
+                className="h-12 px-6"
               >
                 {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               </Button>
             </div>
-            <p className="text-xs text-slate-400 mt-2">Press Enter to send, Shift+Enter for new line</p>
+            <p className="text-xs text-muted-foreground mt-2">Press Enter to send, Shift+Enter for new line</p>
           </div>
         </Card>
       </div>

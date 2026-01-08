@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { ThemeProvider } from "@/components/theme-provider"
+import { LanguageProvider } from "@/components/language-provider"
 import { Navigation } from "@/components/navigation"
 import { Toaster } from "@/components/ui/toaster"
 import "./globals.css"
@@ -20,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
@@ -32,61 +33,15 @@ html {
 }
         `}</style>
       </head>
-      <body className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}>
+      <body className={`${GeistSans.variable} ${GeistMono.variable} antialiased`} suppressHydrationWarning>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-          <Navigation />
-          <main className="min-h-screen futuristic-bg relative overflow-hidden">
-            {/* Enhanced floating particles */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              <div
-                className="particle absolute w-2 h-2 bg-cyan-400 rounded-full"
-                style={{ left: "10%", animationDelay: "0s" }}
-              ></div>
-              <div
-                className="particle absolute w-1 h-1 bg-purple-400 rounded-full"
-                style={{ left: "20%", animationDelay: "2s" }}
-              ></div>
-              <div
-                className="particle absolute w-3 h-3 bg-blue-400 rounded-full"
-                style={{ left: "30%", animationDelay: "4s" }}
-              ></div>
-              <div
-                className="particle absolute w-2 h-2 bg-pink-400 rounded-full"
-                style={{ left: "40%", animationDelay: "6s" }}
-              ></div>
-              <div
-                className="particle absolute w-1 h-1 bg-emerald-400 rounded-full"
-                style={{ left: "50%", animationDelay: "8s" }}
-              ></div>
-              <div
-                className="particle absolute w-2 h-2 bg-orange-400 rounded-full"
-                style={{ left: "60%", animationDelay: "10s" }}
-              ></div>
-              <div
-                className="particle absolute w-3 h-3 bg-indigo-400 rounded-full"
-                style={{ left: "70%", animationDelay: "12s" }}
-              ></div>
-              <div
-                className="particle absolute w-1 h-1 bg-yellow-400 rounded-full"
-                style={{ left: "80%", animationDelay: "14s" }}
-              ></div>
-              <div
-                className="particle absolute w-2 h-2 bg-red-400 rounded-full"
-                style={{ left: "90%", animationDelay: "16s" }}
-              ></div>
-            </div>
-
-            {/* Enhanced floating gradient orbs */}
-            <div className="absolute inset-0 opacity-30">
-              <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 rounded-full mix-blend-multiply filter blur-3xl animate-float"></div>
-              <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 rounded-full mix-blend-multiply filter blur-3xl animate-float-delayed"></div>
-              <div className="absolute bottom-0 left-0 w-88 h-88 bg-gradient-to-r from-green-400 via-emerald-500 to-teal-500 rounded-full mix-blend-multiply filter blur-3xl animate-float-slow"></div>
-              <div className="absolute bottom-0 right-0 w-72 h-72 bg-gradient-to-r from-orange-400 via-red-500 to-pink-500 rounded-full mix-blend-multiply filter blur-3xl animate-float-reverse"></div>
-              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-indigo-400 to-cyan-400 rounded-full mix-blend-multiply filter blur-3xl animate-pulse-slow"></div>
-            </div>
+          <LanguageProvider>
+              <Navigation />
+              <main className="min-h-screen">
             {children}
           </main>
           <Toaster />
+          </LanguageProvider>
         </ThemeProvider>
         <script
           dangerouslySetInnerHTML={{

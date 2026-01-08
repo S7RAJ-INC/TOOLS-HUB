@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
     console.log("[v0] Making request to Gemini API...")
 
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
       {
         method: "POST",
         headers: {
@@ -113,6 +113,16 @@ export async function POST(request: NextRequest) {
               "🚫 API Access Denied: Your API key doesn't have permission to access Gemini API. Please check your API key permissions at https://aistudio.google.com/app/apikey",
           },
           { status: 403 },
+        )
+      }
+
+      if (response.status === 429) {
+        return NextResponse.json(
+          {
+            error:
+              "⏳ Rate Limit Exceeded: You've exceeded the free tier quota for Gemini API. Please wait a few minutes and try again, or create a new API key at https://aistudio.google.com/app/apikey",
+          },
+          { status: 429 },
         )
       }
 
