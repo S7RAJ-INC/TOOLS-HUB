@@ -1,14 +1,17 @@
 "use client"
 
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { ArrowLeft, Mail, Lock, User, UserPlus } from "lucide-react"
+import { ArrowLeft, Mail, Lock, User, UserPlus, AlertCircle } from "lucide-react"
 import Link from "next/link"
+import { supabase } from "@/lib/supabase"
 
 export default function SignUpPage() {
+  const router = useRouter()
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -16,12 +19,63 @@ export default function SignUpPage() {
     confirmPassword: "",
   })
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState("")
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setError("")
     setLoading(true)
-    console.log("Sign up:", formData)
-    setTimeout(() => setLoading(false), 1000)
+
+    try {
+      // Validate passwords match
+      if (formData.password !== formData.confirmPassword) {
+        setError("Passwords do not match")
+        setLoading(false)
+        return
+      }
+
+      // Validate password length
+      if (formData.password.length < 6) {
+        setError("Password must be at least 6 characters")
+        setLoading(false)
+        return
+      }
+
+      // Sign up with Supabase
+      const { data, error: signUpError } = await supabase.auth.signUp({
+        email: formData.email,
+        password: formData.password,
+        options: {
+          data: {
+            full_name: formData.name,
+          },
+        },
+      })
+
+      if (signUpError) {
+        setError(signUpError.message)
+        setLoading(false)
+        return
+      }
+
+      if (data.user) {
+        // Store user session in localStorage
+        if (data.session) {
+          localStorage.setItem("userSession", JSON.stringify(data.session))
+          localStorage.setItem("sessionExpiry", new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString())
+        }
+        localStorage.setItem("userEmail", formData.email)
+        localStorage.setItem("userName", formData.name)
+
+        // Redirect to home
+        router.push("/")
+      }
+    } catch (err) {
+      setError("An unexpected error occurred. Please try again.")
+      console.error("Sign up error:", err)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -40,6 +94,13 @@ export default function SignUpPage() {
             <CardDescription>Sign up to get started</CardDescription>
           </CardHeader>
           <CardContent>
+            {error && (
+              <div className="mb-4 p-3 rounded-md bg-destructive/10 border border-destructive/20 flex items-start gap-2">
+                <AlertCircle className="h-4 w-4 text-destructive mt-0.5 flex-shrink-0" />
+                <p className="text-sm text-destructive">{error}</p>
+              </div>
+            )}
+
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="name">Full Name</Label>
@@ -52,6 +113,7 @@ export default function SignUpPage() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     required
+                    disabled={loading}
                   />
                 </div>
               </div>
@@ -68,6 +130,7 @@ export default function SignUpPage() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     required
+                    disabled={loading}
                   />
                 </div>
               </div>
@@ -84,6 +147,7 @@ export default function SignUpPage() {
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     required
+                    disabled={loading}
                   />
                 </div>
               </div>
@@ -100,6 +164,7 @@ export default function SignUpPage() {
                     value={formData.confirmPassword}
                     onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
                     required
+                    disabled={loading}
                   />
                 </div>
               </div>

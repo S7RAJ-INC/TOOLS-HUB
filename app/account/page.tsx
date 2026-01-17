@@ -1,17 +1,47 @@
 "use client"
 
+import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { ArrowLeft, User, Mail, Calendar, LogOut } from "lucide-react"
 import Link from "next/link"
+import { supabase } from "@/lib/supabase"
 
 export default function AccountPage() {
+  const router = useRouter()
+  const [isLoading, setIsLoading] = useState(false)
+  
+  const userEmail = typeof window !== "undefined" ? localStorage.getItem("userEmail") || "" : ""
+  const userName = typeof window !== "undefined" ? localStorage.getItem("userName") || "User" : "User"
+
   const user = {
-    name: "John Doe",
-    email: "john@example.com",
+    name: userName,
+    email: userEmail,
     joinedDate: "January 2024",
+  }
+
+  const handleSignOut = async () => {
+    setIsLoading(true)
+    try {
+      // Sign out from Supabase
+      await supabase.auth.signOut()
+
+      // Clear localStorage
+      localStorage.removeItem("userSession")
+      localStorage.removeItem("sessionExpiry")
+      localStorage.removeItem("userEmail")
+      localStorage.removeItem("userName")
+
+      // Redirect to home
+      router.push("/")
+    } catch (error) {
+      console.error("Sign out error:", error)
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (
@@ -89,9 +119,13 @@ export default function AccountPage() {
               <CardDescription>Sign out of your account on this device</CardDescription>
             </CardHeader>
             <CardContent>
-              <Button variant="outline">
+              <Button 
+                variant="outline"
+                onClick={handleSignOut}
+                disabled={isLoading}
+              >
                 <LogOut className="h-4 w-4 mr-2" />
-                Sign Out
+                {isLoading ? "Signing out..." : "Sign Out"}
               </Button>
             </CardContent>
           </Card>
