@@ -43,7 +43,7 @@ export default function AssistantPage() {
         id: "1",
         role: "assistant",
         content:
-          "Hello! I'm your AI assistant powered by Gemini. I'm here to help you with questions, provide information, and assist with various tasks. How can I help you today?",
+          "Hello! I'm your AI assistant powered by NVIDIA. I'm here to help you with questions, provide information, and assist with various tasks. How can I help you today?",
         timestamp: new Date(),
       },
     ])
@@ -105,7 +105,7 @@ export default function AssistantPage() {
         description:
           error instanceof Error
             ? error.message
-            : "Failed to get response from AI assistant. Please check if GEMINI_API_KEY is configured.",
+            : "Failed to get response from AI assistant. Please check if NVIDIA_API_KEY is configured.",
         variant: "destructive",
       })
 
@@ -113,7 +113,7 @@ export default function AssistantPage() {
         id: (Date.now() + 1).toString(),
         role: "assistant",
         content:
-          "I apologize, but I encountered an error while processing your request. Please ensure the Gemini API key is properly configured in your environment variables.",
+          "I apologize, but I encountered an error while processing your request. Please ensure the NVIDIA API key is properly configured in your environment variables.",
         timestamp: new Date(),
       }
       setMessages((prev) => [...prev, errorMessage])
@@ -128,7 +128,7 @@ export default function AssistantPage() {
         id: "1",
         role: "assistant",
         content:
-          "Hello! I'm your AI assistant powered by Gemini. I'm here to help you with questions, provide information, and assist with various tasks. How can I help you today?",
+          "Hello! I'm your AI assistant powered by NVIDIA. I'm here to help you with questions, provide information, and assist with various tasks. How can I help you today?",
         timestamp: new Date(),
       },
     ])
@@ -217,8 +217,8 @@ export default function AssistantPage() {
                 <Bot className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <span className="font-bold">Gemini AI Assistant</span>
-                <p className="text-sm text-muted-foreground font-normal">Powered by Google Gemini</p>
+                <span className="font-bold">NVIDIA AI Assistant</span>
+                <p className="text-sm text-muted-foreground font-normal">Powered by NVIDIA</p>
               </div>
             </CardTitle>
           </CardHeader>
