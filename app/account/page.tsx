@@ -20,7 +20,7 @@ export default function AccountPage() {
   const user = {
     name: userName,
     email: userEmail,
-    joinedDate: "January 2024",
+    joinedDate: "JOINED USER",
   }
 
   const handleSignOut = async () => {
