@@ -40,6 +40,58 @@ const conversions = {
       kelvin: { name: "Kelvin", factor: 1 },
     },
   },
+  volume: {
+    name: "Volume",
+    units: {
+      liter: { name: "Liter", factor: 1 },
+      milliliter: { name: "Milliliter", factor: 0.001 },
+      gallon: { name: "Gallon (US)", factor: 3.78541 },
+      quart: { name: "Quart", factor: 0.946353 },
+      pint: { name: "Pint", factor: 0.473176 },
+      cup: { name: "Cup", factor: 0.236588 },
+      fluid_ounce: { name: "Fluid Ounce", factor: 0.0295735 },
+      cubic_meter: { name: "Cubic Meter", factor: 1000 },
+      cubic_foot: { name: "Cubic Foot", factor: 28.3168 },
+      cubic_inch: { name: "Cubic Inch", factor: 0.0163871 },
+    },
+  },
+  speed: {
+    name: "Speed",
+    units: {
+      meter_per_second: { name: "m/s", factor: 1 },
+      kilometer_per_hour: { name: "km/h", factor: 0.277778 },
+      mile_per_hour: { name: "mph", factor: 0.44704 },
+      knot: { name: "Knot", factor: 0.514444 },
+      foot_per_second: { name: "ft/s", factor: 0.3048 },
+    },
+  },
+  area: {
+    name: "Area",
+    units: {
+      square_meter: { name: "Square Meter", factor: 1 },
+      square_kilometer: { name: "Square Kilometer", factor: 1000000 },
+      square_foot: { name: "Square Foot", factor: 0.092903 },
+      square_inch: { name: "Square Inch", factor: 0.00064516 },
+      square_yard: { name: "Square Yard", factor: 0.836127 },
+      acre: { name: "Acre", factor: 4046.86 },
+      hectare: { name: "Hectare", factor: 10000 },
+      square_mile: { name: "Square Mile", factor: 2589988.11 },
+    },
+  },
+  data_storage: {
+    name: "Data Storage",
+    units: {
+      byte: { name: "Byte", factor: 1 },
+      kilobyte: { name: "Kilobyte", factor: 1024 },
+      megabyte: { name: "Megabyte", factor: 1048576 },
+      gigabyte: { name: "Gigabyte", factor: 1073741824 },
+      terabyte: { name: "Terabyte", factor: 1099511627776 },
+      bit: { name: "Bit", factor: 0.125 },
+      kilobit: { name: "Kilobit", factor: 128 },
+      megabit: { name: "Megabit", factor: 131072 },
+      gigabit: { name: "Gigabit", factor: 134217728 },
+    },
+  },
 }
 
 export function UnitConverter() {

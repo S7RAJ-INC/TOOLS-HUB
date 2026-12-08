@@ -38,6 +38,7 @@ import { MarkdownPreviewer } from "@/components/tools/markdown-previewer"
 import { BarcodeGenerator } from "@/components/tools/barcode-generator"
 import { TextHashGenerator } from "@/components/tools/text-hash-generator"
 import { UUIDGenerator } from "@/components/tools/uuid-generator"
+import { PdfToImageTool } from "@/components/tools/pdf-to-image"
 
 interface ToolModalProps {
   toolId: string
@@ -78,6 +79,7 @@ const toolComponents: Record<string, React.ComponentType> = {
   "barcode-generator": BarcodeGenerator,
   "text-hash-generator": TextHashGenerator,
   "uuid-generator": UUIDGenerator,
+  "pdf-to-image": PdfToImageTool,
 }
 
 const toolTitles: Record<string, string> = {
@@ -113,6 +115,7 @@ const toolTitles: Record<string, string> = {
   "barcode-generator": "Barcode Generator",
   "text-hash-generator": "Text Hash Generator",
   "uuid-generator": "UUID Generator",
+  "pdf-to-image": "PDF to Image Converter",
 }
 
 export function ToolModal({ toolId, isOpen, onClose }: ToolModalProps) {

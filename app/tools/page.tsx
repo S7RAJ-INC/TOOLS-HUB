@@ -132,6 +132,14 @@ export default function ToolsPage() {
       status: "active" as const,
     },
     {
+      id: "pdf-to-image",
+      title: "PDF to Image",
+      description: "Convert PDF pages to PNG images",
+      icon: FileImage,
+      category: "PDF",
+      status: "active" as const,
+    },
+    {
       id: "age-calculator",
       title: "Age Calculator",
       description: "Calculate exact age",

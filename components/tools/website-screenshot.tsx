@@ -10,18 +10,17 @@ import { Camera, Download, Loader2, FileText, Monitor } from "lucide-react"
 export function WebsiteScreenshot() {
   const [url, setUrl] = useState("")
   const [screenshotUrl, setScreenshotUrl] = useState("")
-  const [pdfUrl, setPdfUrl] = useState("")
+  const [pdfReady, setPdfReady] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
   const [activeTab, setActiveTab] = useState("screenshot")
 
-  const captureScreenshot = async () => {
+  const captureScreenshot = () => {
     if (!url) {
       setError("Please enter a valid URL")
       return
     }
 
-    // Basic URL validation
     try {
       new URL(url)
     } catch {
@@ -31,52 +30,20 @@ export function WebsiteScreenshot() {
 
     setLoading(true)
     setError("")
+    setScreenshotUrl("")
 
-    try {
-      const thumioUrl = `https://image.thum.io/get/width/1920/crop/1200/noanimate/${encodeURIComponent(url)}`
-
-      try {
-        const response = await fetch(thumioUrl)
-        if (response.ok) {
-          setScreenshotUrl(thumioUrl)
-          setLoading(false)
-          return
-        }
-      } catch (err) {
-        console.log("Thum.io failed, trying fallback")
-      }
-
-      const fallbackUrl = `https://api.websitescreenshot.online/screenshot?url=${encodeURIComponent(url)}&width=1920&height=1080&fullpage=true&format=png`
-
-      try {
-        const fallbackResponse = await fetch(fallbackUrl)
-        if (fallbackResponse.ok) {
-          const blob = await fallbackResponse.blob()
-          const imageUrl = URL.createObjectURL(blob)
-          setScreenshotUrl(imageUrl)
-          setLoading(false)
-          return
-        }
-      } catch (err) {
-        console.log("Fallback failed")
-      }
-
-      const simpleUrl = `https://mini.s-shot.ru/1920x1080/PNG/1024/Z100/?${encodeURIComponent(url)}`
-      setScreenshotUrl(simpleUrl)
-      setLoading(false)
-    } catch (err) {
-      setError("Failed to capture screenshot. Please try again.")
-      setLoading(false)
-    }
+    // thum.io works reliably as an <img src> — pass URL raw, not encoded
+    const thumioUrl = `https://image.thum.io/get/width/1280/crop/800/${url}`
+    setScreenshotUrl(thumioUrl)
+    setLoading(false)
   }
 
-  const generatePDF = async () => {
+  const generatePDF = () => {
     if (!url) {
       setError("Please enter a valid URL")
       return
     }
 
-    // Basic URL validation
     try {
       new URL(url)
     } catch {
@@ -84,62 +51,14 @@ export function WebsiteScreenshot() {
       return
     }
 
-    setLoading(true)
     setError("")
-
-    try {
-      const printWindow = window.open(url, "_blank", "width=1200,height=800")
-
-      if (printWindow) {
-        printWindow.onload = () => {
-          setTimeout(() => {
-            printWindow.print()
-            printWindow.close()
-          }, 3000)
-        }
-
-        // Create a fake PDF URL for UI feedback
-        const fakeBlob = new Blob(["PDF generation initiated via browser print"], { type: "application/pdf" })
-        const fakePdfUrl = URL.createObjectURL(fakeBlob)
-        setPdfUrl(fakePdfUrl)
-
-        setError("PDF generation initiated. Please use your browser's print dialog to save as PDF.")
-      } else {
-        setError("Please allow popups to generate PDF. Alternatively, visit the URL and use Ctrl+P to print as PDF.")
-      }
-
-      setLoading(false)
-    } catch (err) {
-      setError("Failed to generate PDF. Please visit the URL manually and use Ctrl+P to save as PDF.")
-      setLoading(false)
-    }
+    setPdfReady(true)
   }
 
-  const downloadFile = async (fileUrl: string, fileName: string) => {
-    if (fileUrl) {
-      try {
-        const response = await fetch(fileUrl)
-        const blob = await response.blob()
-        const downloadUrl = window.URL.createObjectURL(blob)
-
-        const link = document.createElement("a")
-        link.href = downloadUrl
-        link.download = fileName
-        document.body.appendChild(link)
-        link.click()
-        document.body.removeChild(link)
-
-        // Clean up the object URL
-        window.URL.revokeObjectURL(downloadUrl)
-      } catch (err) {
-        // Fallback to direct link opening
-        const link = document.createElement("a")
-        link.href = fileUrl
-        link.download = fileName
-        link.target = "_blank"
-        link.click()
-      }
-    }
+  const downloadScreenshot = () => {
+    if (!screenshotUrl) return
+    // thum.io is cross-origin so blob download is blocked; open in a new tab instead
+    window.open(screenshotUrl, "_blank")
   }
 
   return (
@@ -207,7 +126,7 @@ export function WebsiteScreenshot() {
                     />
                   </div>
                   <Button
-                    onClick={() => downloadFile(screenshotUrl, `screenshot-${new Date().getTime()}.png`)}
+                    onClick={downloadScreenshot}
                     variant="outline"
                     className="w-full border-sky-500/50 text-sky-400 hover:bg-sky-500/10 bg-transparent"
                   >
@@ -237,24 +156,30 @@ export function WebsiteScreenshot() {
                 )}
               </Button>
 
-              {pdfUrl && (
+              {pdfReady && (
                 <div className="space-y-4">
                   <div className="p-4 bg-slate-800/30 rounded-lg border border-slate-600">
                     <div className="flex items-center gap-3">
                       <FileText className="h-8 w-8 text-purple-400" />
                       <div>
-                        <p className="text-white font-medium">PDF Generated Successfully</p>
-                        <p className="text-slate-400 text-sm">Full webpage captured with pinpoint accuracy</p>
+                        <p className="text-white font-medium">How to save as PDF</p>
+                        <p className="text-slate-400 text-sm">
+                          Open the page in a new tab, then press{" "}
+                          <kbd className="px-1.5 py-0.5 bg-slate-700 rounded text-xs text-slate-200">Ctrl+P</kbd>{" "}
+                          (or{" "}
+                          <kbd className="px-1.5 py-0.5 bg-slate-700 rounded text-xs text-slate-200">⌘+P</kbd>{" "}
+                          on Mac) and choose <span className="text-slate-200">"Save as PDF"</span> in your browser's print dialog.
+                        </p>
                       </div>
                     </div>
                   </div>
                   <Button
-                    onClick={() => downloadFile(pdfUrl, `webpage-${new Date().getTime()}.pdf`)}
+                    onClick={() => window.open(url, "_blank")}
                     variant="outline"
                     className="w-full border-purple-500/50 text-purple-400 hover:bg-purple-500/10 bg-transparent"
                   >
                     <Download className="h-4 w-4 mr-2" />
-                    Download PDF
+                    Open Page in New Tab
                   </Button>
                 </div>
               )}

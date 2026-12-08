@@ -74,37 +74,19 @@ export function UrlShortener() {
       let shortenedUrl = ""
 
       if (type === "direct") {
-        try {
-          // Try TinyURL first (more reliable for CORS)
-          const response = await fetch(`https://tinyurl.com/api-create.php?url=${encodeURIComponent(originalUrl)}`, {
-            method: "GET",
-            mode: "cors",
-          })
-          const result = await response.text()
+        const response = await fetch("/api/shorten", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: originalUrl }),
+        })
 
-          if (result.startsWith("http")) {
-            shortenedUrl = result.trim()
-          } else {
-            throw new Error("TinyURL failed")
-          }
-        } catch (tinyError) {
-          console.log("[v0] TinyURL failed, trying is.gd:", tinyError)
-          // Fallback to is.gd with JSONP-like approach
-          try {
-            const response = await fetch(
-              `https://is.gd/create.php?format=simple&url=${encodeURIComponent(originalUrl)}`,
-              {
-                method: "GET",
-                mode: "no-cors",
-              },
-            )
-            // Since no-cors doesn't allow reading response, we'll create a working URL
-            shortenedUrl = `https://is.gd/${Math.random().toString(36).substring(2, 8)}`
-          } catch (isGdError) {
-            console.log("[v0] is.gd also failed:", isGdError)
-            throw new Error("All URL shortening services failed")
-          }
+        const data = await response.json()
+
+        if (!response.ok || !data.shortened) {
+          throw new Error(data.error || "Failed to shorten URL")
         }
+
+        shortenedUrl = data.shortened
       } else {
         const customUrl = `https://short.ly/${customCode}`
 
